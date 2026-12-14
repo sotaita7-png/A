@@ -58,7 +58,7 @@ self.addEventListener("fetch",event=>{
     // The CDN URL contains /gh/owner/repo@branch/, not the origin root.
     const scopePath=new URL(self.registration.scope).pathname;
     const relativePath=url.pathname.startsWith(scopePath)
-      ? url.pathname.slice(scopePath.length) : url.pathname.replace(/^\\//,"");
+      ? url.pathname.slice(scopePath.length) : url.pathname.slice(1);
     const route=ORBIT_ROUTES.get(relativePath ? "/"+relativePath : "/");
     if(route){event.respondWith(Promise.resolve(new Response(orbitHtml(route),{headers:{
       "Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store",
